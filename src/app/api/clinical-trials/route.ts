@@ -2,10 +2,10 @@ import { NextRequest, NextResponse } from 'next/server';
 import mysql from 'mysql2/promise';
 
 const dbConfig = {
-  host: 'reciter-analysis-report-db.cetg9yc1lyuf.us-east-1.rds.amazonaws.com',
-  user: 'sam4075',
-  password: 'sneezemousepancake',
-  database: 'reciterdb',
+  host: process.env.RECITERDB_HOST,
+  user: process.env.RECITERDB_USER,
+  password: process.env.RECITERDB_PASSWORD,
+  database: process.env.RECITERDB_NAME,
 };
 
 export async function GET(req: NextRequest) {
